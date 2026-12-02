@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabPilot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> LabPilot <small>AI workshop planning</small></div>
+    <div id="userbox" class="userbox hidden"><span id="whoami"></span><button id="logout" class="ghost">Sign out</button></div>
+  </header>
+
+  <main>
+    <section id="auth" class="card narrow">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Email <input name="username" type="email" required autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <details>
+        <summary>Create an account</summary>
+        <form id="register-form">
+          <label>Full name <input name="full_name" required minlength="2"></label>
+          <label>Email <input name="email" type="email" required></label>
+          <label>Password <input name="password" type="password" required minlength="8"></label>
+          <button type="submit">Register</button>
+        </form>
+      </details>
+      <p id="auth-msg" class="msg"></p>
+    </section>
+
+    <section id="app" class="hidden">
+      <nav class="tabs">
+        <button data-tab="dashboard" class="active">Workshops</button>
+        <button data-tab="planner">Planner</button>
+        <button data-tab="agent">AI Agent</button>
+        <button data-tab="integrations">Integrations</button>
+      </nav>
+
+      <div id="tab-dashboard" class="tab card">
+        <h2>Workshops</h2>
+        <div id="workshop-list" class="list"></div>
+      </div>
+
+      <div id="tab-planner" class="tab card hidden">
+        <h2>Plan a workshop</h2>
+        <form id="plan-form" class="grid">
+          <label>Title <input name="title" required minlength="3" placeholder="GenAI prototyping sprint"></label>
+          <label>Duration (minutes) <input name="duration" type="number" min="30" max="480" step="15" value="90" required></label>
+          <label class="wide">Goal <textarea name="goal" rows="2" placeholder="What should the group achieve?"></textarea></label>
+          <label>Earliest <input name="earliest" type="date" required></label>
+          <label>Latest <input name="latest" type="date" required></label>
+          <label class="wide">Participants <select name="participants" multiple size="5"></select></label>
+          <label class="wide">Required equipment (comma separated) <input name="equipment" placeholder="projector, whiteboard"></label>
+          <button type="submit" class="wide">Find best slots</button>
+        </form>
+        <p id="plan-msg" class="msg"></p>
+        <div id="suggestions" class="list"></div>
+      </div>
+
+      <div id="tab-agent" class="tab card hidden">
+        <h2>Planning agent</h2>
+        <p class="hint">Example: <em>Plan a 2 hour workshop on "RAG for engineers" with Anna and Jonas next week, we need a projector.</em></p>
+        <div id="chat" class="chat"></div>
+        <form id="chat-form" class="chat-form">
+          <input name="message" required maxlength="4000" placeholder="Ask the agent to plan, list rooms or show your workshops">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+
+      <div id="tab-integrations" class="tab card hidden">
+        <h2>Integrations</h2>
+        <div id="integration-list" class="list"></div>
+        <button id="import-btn" class="ghost">Import availability from Microsoft Graph</button>
+        <p id="int-msg" class="msg"></p>
+        <h3>Data-flow log</h3>
+        <table id="log-table"><thead><tr><th>Time</th><th>Connector</th><th>Action</th><th>Status</th><th>Detail</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

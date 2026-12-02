@@ -1,0 +1,12 @@
+line-length = 160
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[lint.per-file-ignores]
+# Tool schemas, keyword tables and HTTP fixtures read better on one line.
+"app/services/agent.py" = ["E501"]
+"app/services/agenda.py" = ["E501"]
+"tests/*" = ["E501"]
